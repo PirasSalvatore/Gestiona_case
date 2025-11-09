@@ -1,0 +1,35 @@
+.main-content {
+    flex-grow: 1;
+    overflow-y: auto;
+    height: 100vh;
+}
+
+.card-img-top-wrapper {
+    aspect-ratio: 16 / 9;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: var(--bs-card-inner-border-radius) var(--bs-card-inner-border-radius) 0 0;
+}
+
+.card {
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--bs-box-shadow-lg);
+}
+
+.form-control-icon {
+    position: absolute;
+    top: 50%;
+    left: 0.75rem;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: var(--bs-secondary-color);
+}
+
+.form-control.has-icon {
+    padding-left: 2.5rem;
+}

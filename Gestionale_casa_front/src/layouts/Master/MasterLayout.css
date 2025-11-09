@@ -1,0 +1,15 @@
+@import 'bootstrap';
+
+@import 'bootstrap-icons';
+
+@import "@fontsource/material-symbols-outlined";
+
+.material-symbols-outlined {
+    font-family: 'Material Symbols Outlined', sans-serif;
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.feature-icon {
+    font-size: 32px;
+    color: #137fec;
+}

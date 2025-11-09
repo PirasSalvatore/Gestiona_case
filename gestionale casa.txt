@@ -1,0 +1,31 @@
+Entità da creare/gestire!
+
+#Turni_pulizi:
+	- #Abiente_casa (tabella dettagli ambienti)
+	- #User_ID
+	- Data_esecuzione
+	- Scadenza
+
+#Ambiente_casa:
+	- Nome
+	- Acronimo
+	- posizione
+
+#Spese_comuni:
+	- #User_ID
+	- Costo
+	- pagato?
+	- #Prodotto (dovrebbe essere utile avere una lista per i prodotti in comune!)
+
+#Utenza:
+	- #User_ID
+	- Nome
+	- Costo
+	- Cosnumo
+	- scadenza
+
+#Spesa:
+	- Prodotti
+	- Prezzo
+	- Data_acquisto
+	

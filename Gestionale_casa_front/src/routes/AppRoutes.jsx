@@ -1,0 +1,32 @@
+import { Routes, Route, Navigate } from 'react-router-dom'
+import MasterLayout from '../layouts/Master/MasterLayout.jsx'
+import HomePage from '../pages/PublicPage/HomePage/HomePage.jsx'
+import Login from '../pages/PublicPage/Login.jsx'
+import Register from '../pages/PublicPage/Register.jsx'
+import Dashboard from '../pages/PrivatePage/Dashboard/Dashborad.jsx'
+import Profile from '../pages/PrivatePage/Profile.jsx'
+import CreateHouse from '../pages/PrivatePage/house/CreateHouse.jsx'
+
+export default function AppRoutes({ isAuthenticated }) {
+    return (
+        <Routes>
+            {!isAuthenticated && (
+                <>
+                    <Route path="/" element={<HomePage />} />
+                    <Route path="/login" element={<Login />} />
+                    <Route path="/register" element={<Register />} />
+                </>
+            )}
+
+            {isAuthenticated && (
+                <Route element={<MasterLayout />}>
+                    <Route path="/dashboard" element={<Dashboard />} />
+                    <Route path="/create-house" element={<CreateHouse />} />
+                    <Route path="/profile" element={<Profile />} />
+                </Route>
+            )}
+
+            <Route path="*" element={<Navigate to={isAuthenticated ? '/dashboard' : '/'} replace />} />
+        </Routes>
+    )
+}
