@@ -7,12 +7,21 @@ export function AuthProvider({ children }) {
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
 
+    const reloadUser = async () => {
+        setLoading(true);
+        try {
+            const res = await axiosClient.get("/api/me");
+            setUser(res.data);
+        } catch {
+            setUser(null);
+        } finally {
+            setLoading(false);
+        }
+    };
+
     // Recupera l'utente autenticato al mount
     useEffect(() => {
-        axiosClient.get("/api/me")
-            .then(res => setUser(res.data))
-            .catch(() => setUser(null))
-            .finally(() => setLoading(false));
+        reloadUser();
     }, []);
 
     const login = async (email, password) => {
@@ -22,8 +31,14 @@ export function AuthProvider({ children }) {
     };
 
     const logout = async () => {
-        await axiosClient.post("/api/auth/logout");
-        setUser(null);
+        try {
+            console.log('Invio logout…')
+            const res = await axiosClient.post('/api/auth/logout')
+            console.log('Risposta logout:', res.status, res.data)
+            setUser(null)
+        } catch (error) {
+            console.error('Errore logout:', error.response ?? error)
+        }
     };
 
     const register = async (name, email, password, password_confirmation) => {
@@ -33,7 +48,7 @@ export function AuthProvider({ children }) {
     };
 
     return (
-        <AuthContext.Provider value={{ user, loading, login, logout, register }}>
+        <AuthContext.Provider value={{ user, loading, login, logout, register, reloadUser }}>
             {children}
         </AuthContext.Provider>
     );

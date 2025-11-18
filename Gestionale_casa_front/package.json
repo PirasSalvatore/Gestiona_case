@@ -11,12 +11,14 @@
   },
   "dependencies": {
     "@fontsource/material-symbols-outlined": "^5.2.27",
+    "@reduxjs/toolkit": "^2.10.1",
     "axios": "^1.13.1",
     "bootstrap": "^5.3.8",
     "bootstrap-icons": "^1.13.1",
     "js-cookie": "^3.0.5",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
+    "react-redux": "^9.2.0",
     "react-router-dom": "^7.9.4"
   },
   "devDependencies": {

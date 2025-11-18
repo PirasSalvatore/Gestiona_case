@@ -63,6 +63,6 @@ class HomeEnvironmentController extends Controller
      */
     public function destroy(HomeEnvironment $homeEnvironment)
     {
-        //
+        $homeEnvironment->delete();
     }
 }

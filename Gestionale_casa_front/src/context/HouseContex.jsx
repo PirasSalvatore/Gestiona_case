@@ -1,11 +1,11 @@
-import { createContext, useContext, useState, useEffect } from "react";
+import { createContext, useContext, useState } from "react";
 import axiosClient from "../api/axiosClient";
 
 const HouseContext = createContext();
 
 export function HouseProvider({ children }) {
 
-    const [houses, setHouses] = useState([]);
+    const [house, setHouse] = useState(null);
     const [homeEnviroment, setHomeEnviroment] = useState(null);
 
     const house_enviromnent = async () => {
@@ -18,9 +18,21 @@ export function HouseProvider({ children }) {
         }
     };
 
+    const houseDetail = async (houseId) => {
+        if (!house) {
+            try {
+                const res = await axiosClient.get(`/api/houses/${houseId}`)
+                setHouse(res.data);
+                console.log('Dettagli casa caricati con successo:', res.data);
+            } catch (error) {
+                console.error("Errore caricando i dettagli della casa:", error)
+                setHouse(null);
+            }
+        }
+    };
 
     return (
-        <HouseContext.Provider value={{ homeEnviroment, house_enviromnent }}>
+        <HouseContext.Provider value={{ homeEnviroment, house_enviromnent, house, houseDetail }}>
             {children}
         </HouseContext.Provider>
     );

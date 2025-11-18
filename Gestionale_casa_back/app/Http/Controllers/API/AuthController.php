@@ -25,9 +25,6 @@ class AuthController extends Controller
         ]);
 
         $user->load([
-            'consumer',
-            'commonExpense',
-            'cleaningShift',
             'homes' => fn ($query) => $query->withCount('tenants'),
         ]);
 
@@ -139,12 +136,15 @@ class AuthController extends Controller
     public function logout(Request $request)
     {
         // invalida la sessione Sanctum
-        $request->user()->currentAccessToken()?->delete();
+        Auth::logout();
 
         // se usi cookie-based (SPA) puoi anche invalidare la sessione:
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return response()->json(['message' => 'Logout effettuato con successo.']);
+        return response()->json([
+            'message' => 'Logout effettuato con successo.',
+            'status' => 200,
+        ]);
     }
 }

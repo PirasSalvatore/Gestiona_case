@@ -9,10 +9,11 @@ export default function CreateHouse() {
     const [name, setName] = useState('')
     const [address, setAddress] = useState('')
     const [img, setImg] = useState('')
-    const { user, } = Auth()
+    const { user, reloadUser } = Auth()
     const { house_enviromnent, homeEnviroment } = useHouse();
     const [error, setError] = useState(null)
     const navigate = useNavigate()
+    const [tenants, setTenants] = useState([{}])
 
     useEffect(() => {
         house_enviromnent();
@@ -22,10 +23,8 @@ export default function CreateHouse() {
     const handleSubmit = (e) => {
         e.preventDefault()
 
-        const formData = new FormData()
+        const formData = new FormData(e.currentTarget)
 
-        formData.append('name', name)
-        formData.append('address', address)
         formData.append('owner_id', user.id)
 
         axiosClient.post('/api/houses/sign-upload', { filename: img.name, content_type: img.type })
@@ -35,6 +34,7 @@ export default function CreateHouse() {
                 const { upload_url, public_url } = response.data
                 // Upload dell'immagine al servizio di storage
                 formData.append('img', public_url)
+                delete upload_url.headers['Host']
 
                 axios.put(upload_url.url, img, {
                     headers: {
@@ -42,14 +42,18 @@ export default function CreateHouse() {
                         ...upload_url.headers,
                     },
                 }).then((response) => {
+
                     // Handle success (e.g., show a success message, redirect, etc.)
                     axiosClient.post('/api/houses', formData)
-                        .then(() => {
-                            navigate('/dashboard', { replace: true })
+                        .then((res) => {
+                            if (res.status === 201) {
+                                reloadUser();
+                                navigate('/dashboard', { replace: true });
+                            }
                         })
                         .catch((error) => {
                             setError(error.message)
-                            console.log(error);
+                            console.log(error.message);
                         })
 
                 })
@@ -64,6 +68,20 @@ export default function CreateHouse() {
                 console.log(error);
             })
 
+    }
+
+    const handleTenantChange = (index, key, value) => {
+        setTenants(prev =>
+            prev.map((tenant, i) => (i === index ? { ...tenant, [key]: value } : tenant))
+        )
+    }
+
+    const addTenant = () => {
+        setTenants(prev => [...prev, { first_name: '', last_name: '', email: '', phone: '' }])
+    }
+
+    const removeTenant = index => {
+        setTenants(prev => prev.filter((_, i) => i !== index))
     }
 
     if (!homeEnviroment) {
@@ -92,6 +110,7 @@ export default function CreateHouse() {
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Es. Casa Ruggiero-Russo"
+                        name='name'
                         required
                     />
                 </div>
@@ -105,6 +124,7 @@ export default function CreateHouse() {
                         className="form-control form-control-lg border-2 border-dark-subtle shadow-sm"
                         rows={1}
                         value={address}
+                        name='address'
                         onChange={(e) => setAddress(e.target.value)}
                         placeholder="Via, città, CAP"
                         required
@@ -138,7 +158,68 @@ export default function CreateHouse() {
                 </div>
 
                 <div className="col-12">
-                    {/* da inserire parte per inserire nuovi inquilini */}
+                    <label className="form-label fw-semibold d-block">Inquilini</label>
+                    {tenants.map((tenant, index) => (
+                        <div key={index} className="row g-3 align-items-end mb-3">
+                            <div className="col-md-3">
+                                <label className="form-label" htmlFor={`tenant-first-${index}`}>Nome</label>
+                                <input
+                                    id={`tenant-first-${index}`}
+                                    className="form-control border-2 border-dark-subtle shadow-sm"
+                                    value={tenant.first_name}
+                                    onChange={e => handleTenantChange(index, 'first_name', e.target.value)}
+                                    name={`tenants[${index}][first_name]`}
+                                    required
+                                />
+                            </div>
+                            <div className="col-md-3">
+                                <label className="form-label" htmlFor={`tenant-last-${index}`}>Cognome</label>
+                                <input
+                                    id={`tenant-last-${index}`}
+                                    className="form-control border-2 border-dark-subtle shadow-sm"
+                                    value={tenant.last_name}
+                                    onChange={e => handleTenantChange(index, 'last_name', e.target.value)}
+                                    name={`tenants[${index}][last_name]`}
+                                    required
+                                />
+                            </div>
+                            <div className="col-md-3">
+                                <label className="form-label" htmlFor={`tenant-email-${index}`}>Email</label>
+                                <input
+                                    id={`tenant-email-${index}`}
+                                    type="email"
+                                    className="form-control border-2 border-dark-subtle shadow-sm"
+                                    value={tenant.email}
+                                    onChange={e => handleTenantChange(index, 'email', e.target.value)}
+                                    name={`tenants[${index}][email]`}
+                                    required
+                                />
+                            </div>
+                            <div className="col-md-2">
+                                <label className="form-label" htmlFor={`tenant-phone-${index}`}>Telefono</label>
+                                <input
+                                    id={`tenant-phone-${index}`}
+                                    className="form-control border-2 border-dark-subtle shadow-sm"
+                                    value={tenant.phone}
+                                    onChange={e => handleTenantChange(index, 'phone', e.target.value)}
+                                    name={`tenants[${index}][phone]`}
+                                />
+                            </div>
+                            <div className="col-md-1 text-end">
+                                <button
+                                    type="button"
+                                    className="btn btn-outline-danger"
+                                    onClick={() => removeTenant(index)}
+                                    aria-label="Rimuovi inquilino"
+                                >
+                                    &times;
+                                </button>
+                            </div>
+                        </div>
+                    ))}
+                    <button type="button" className="btn btn-outline-primary" onClick={addTenant}>
+                        Aggiungi inquilino
+                    </button>
                 </div>
 
 

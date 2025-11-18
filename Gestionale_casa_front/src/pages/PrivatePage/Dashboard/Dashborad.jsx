@@ -1,13 +1,19 @@
 import './Dashboard.css'
-import { useAuth as Auth } from '../../../context/AuthContext.jsx';
+import { useEffect } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+import { fetchHouses } from '../../../features/houseSlice'
 import Card from '../../../components/Card/Card.jsx';
 import { Link } from 'react-router-dom';
 
 export default function Dashboard() {
+    const dispatch = useDispatch()
+    const { list: houses, status } = useSelector((state) => state.house)
 
-    const { user } = Auth();
-
-    console.log(user);
+    useEffect(() => {
+        if (status === 'idle') {
+            dispatch(fetchHouses())
+        }
+    }, [status, dispatch])
 
     return (
 
@@ -23,13 +29,13 @@ export default function Dashboard() {
                 </div>
 
                 <div className="row g-4 mt-4">
-
-                    {user.homes.map(home => (
+                    {status === 'loading' && <p>Caricamento…</p>}
+                    {status === 'failed' && <p>Errore nel caricamento.</p>}
+                    {status === 'succeeded' && houses.map((home) => (
                         <div className="col-sm-6 col-lg-4 col-xl-3" key={home.id}>
                             <Card home={home} />
                         </div>
                     ))}
-
                 </div>
             </div>
         </main>

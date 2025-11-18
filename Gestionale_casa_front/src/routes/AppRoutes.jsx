@@ -6,6 +6,7 @@ import Register from '../pages/PublicPage/Register.jsx'
 import Dashboard from '../pages/PrivatePage/Dashboard/Dashborad.jsx'
 import Profile from '../pages/PrivatePage/Profile.jsx'
 import CreateHouse from '../pages/PrivatePage/house/CreateHouse.jsx'
+import HouseDetails from '../pages/PrivatePage/house/HouseDetails.jsx'
 
 export default function AppRoutes({ isAuthenticated }) {
     return (
@@ -22,6 +23,7 @@ export default function AppRoutes({ isAuthenticated }) {
                 <Route element={<MasterLayout />}>
                     <Route path="/dashboard" element={<Dashboard />} />
                     <Route path="/create-house" element={<CreateHouse />} />
+                    <Route path="/house/details/:houseId" element={<HouseDetails />} />
                     <Route path="/profile" element={<Profile />} />
                 </Route>
             )}

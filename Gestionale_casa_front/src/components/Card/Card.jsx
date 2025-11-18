@@ -16,7 +16,7 @@ export default function Card({ home }) {
 
     return (
 
-        <Link className="card h-100 text-decoration-none text-body" to="#">
+        <Link className="card h-100 text-decoration-none text-body" to={`/house/details/${home.id}`}>
 
             <div className="card-img-top-wrapper d-flex align-items-center justify-content-center bg-light p-4">
                 {signed_image_url ? (

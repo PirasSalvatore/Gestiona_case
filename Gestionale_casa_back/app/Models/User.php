@@ -66,4 +66,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(Home::class, 'owner_id');
     }
+
+    public function tenants()
+    {
+        return $this->belongsToMany(Home::class, 'home_tenant');
+    }
 }

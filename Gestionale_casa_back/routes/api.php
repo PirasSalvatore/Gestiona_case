@@ -15,6 +15,8 @@ Route::middleware('auth:sanctum')->group(function () {
     //  House routes
     Route::post('/houses/sign-upload', [HouseController::class, 'signUpload']);
     Route::post('/houses', [HouseController::class, 'store']);
+    Route::get('/houses', [HouseController::class, 'index']);
+    Route::get('/houses/{home}', [HouseController::class, 'show']);
 
     // home Environment routes
     Route::get('/home-environments', [HomeEnvironmentController::class, 'index']);
