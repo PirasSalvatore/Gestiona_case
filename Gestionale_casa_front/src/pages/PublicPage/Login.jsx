@@ -1,24 +1,33 @@
-import { useState } from "react";
-import { useAuth } from "../../context/AuthContext";
+import { useDispatch, useSelector } from 'react-redux'
+import { loginUser } from '../../features/authSlice'
+
 import { Header, Footer } from "./components";
 import { Link, useNavigate } from "react-router-dom";
 
 export default function Login() {
     const navigate = useNavigate();
-    const { login } = useAuth();
-    const [email, setEmail] = useState("");
-    const [password, setPassword] = useState("");
-    const [error, setError] = useState("");
+
+    const dispatch = useDispatch();
+    const { current: user, status, error } = useSelector((state) => state.auth);
+    const showError = Boolean(error?.message && error.message !== 'Unauthenticated.');
+
+
 
     const handleSubmit = async e => {
         e.preventDefault();
+
+        const form = e.currentTarget
+        const formData = new FormData(form)
+        const email = formData.get('email')
+        const password = formData.get('password')
+
         try {
-            await login(email, password);
-            navigate('/dashboard', { replace: true });
-        } catch (err) {
-            setError(err.response?.data?.message || "Errore durante il login. Riprova.");
-        }
+            await dispatch(loginUser({ email, password })).unwrap()
+            navigate('/dashboard', { replace: true })
+        } catch { }
     };
+
+    //console.log('Auth status:', status, 'Error:', error);
 
     return (
         <>
@@ -50,8 +59,7 @@ export default function Login() {
                                                 type="email"
                                                 className="form-control form-control-lg"
                                                 placeholder="Inserisci la tua email"
-                                                onChange={e => setEmail(e.target.value)}
-                                                value={email}
+                                                name="email"
                                             />
                                         </div>
 
@@ -62,8 +70,7 @@ export default function Login() {
                                                 type="password"
                                                 className="form-control form-control-lg"
                                                 placeholder="Inserisci la tua password"
-                                                onChange={e => setPassword(e.target.value)}
-                                                value={password}
+                                                name="password"
                                             />
                                         </div>
 
@@ -78,9 +85,9 @@ export default function Login() {
                                         <div>
                                             <button type="submit" className="btn btn-primary btn-lg w-100">Accedi</button>
                                         </div>
-                                        {error &&
+                                        {showError &&
                                             <div className="alert alert-danger mt-3" role="alert">
-                                                {error}
+                                                {error.message}
                                             </div>
                                         }
                                     </form>

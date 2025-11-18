@@ -88,6 +88,8 @@ class AuthController extends Controller
      */
     public function login(Request $request)
     {
+        // Log::channel('stderr')->info('login payload', $request->all());
+
         $request->validate([
             'email' => 'required|email',
             'password' => 'required|string',

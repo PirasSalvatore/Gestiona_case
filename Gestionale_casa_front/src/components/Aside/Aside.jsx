@@ -1,10 +1,10 @@
 import './Aside.css';
-import { useAuth } from '../../context/AuthContext';
-import { Link, NavLink, useLocation } from 'react-router-dom';
-import { useEffect, useState } from 'react';
+import { Link, NavLink } from 'react-router-dom';
+import { useSelector } from 'react-redux';
 
 export default function Aside() {
-    const { user } = useAuth();
+
+    const user = useSelector((state) => state.auth.current)
 
     return (
 

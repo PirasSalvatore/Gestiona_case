@@ -1,9 +1,21 @@
-import { useAuth } from "../../context/AuthContext";
+import { useNavigate } from 'react-router-dom';
+import { useSelector, useDispatch } from 'react-redux';
+import { logoutUser } from '../../features/authSlice.js';
 
 export default function Profile() {
-    const { user, logout } = useAuth();
 
-    if (!user) return <p>Nessun utente autenticato.</p>;
+    const user = useSelector((state) => state.auth.current)
+    const dispatch = useDispatch();
+    const navigate = useNavigate();
+
+    const logout = () => {
+        dispatch(logoutUser())
+            .finally(() => {
+                navigate('/', { replace: true });
+            });
+    };
+
+    if (!user) return <p>Nessun utente autenticato.</p>
 
     return (
         <div>

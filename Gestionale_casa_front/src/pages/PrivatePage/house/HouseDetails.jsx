@@ -16,7 +16,7 @@ export default function HouseDetails() {
     if (status === 'loading') return <div>Caricamento…</div>;
     if (!house) return <div>Nessuna casa trovata</div>;
 
-    console.log(house);
+    //console.log(house);
 
     return (
         <div className="container py-4">

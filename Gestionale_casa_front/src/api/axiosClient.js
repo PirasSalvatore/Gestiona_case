@@ -26,4 +26,6 @@ axiosClient.interceptors.request.use((config) => {
     return config
 })
 
+axiosClient.get('/sanctum/csrf-cookie')
+
 export default axiosClient;
